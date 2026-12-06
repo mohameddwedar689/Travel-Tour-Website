@@ -13,10 +13,11 @@
         $arrivals = $_POST['arrivals'];
         $leaving = $_POST['leaving'];
 
-        $request = " insert into book_form(name,email,phone,address,location,guests,arrivals,leaving) values('$name' , '$email' , '$phone' , '$address' , '$location'  , '$guests' , '$arrivals' , '$leaving')";
+        $stmt = mysqli_prepare($connection , "insert into book_form(name,email,phone,address,location,guests,arrivals,leaving) values(? , ? , ? , ? , ? , ? , ? , ?)");
+        mysqli_stmt_bind_param($stmt , "ssssssss" , $name , $email , $phone , $address , $location , $guests , $arrivals , $leaving);
 
 
-        mysqli_query($connection , $request);
+        mysqli_stmt_execute($stmt);
 
         header('location:book.php');
     }
